@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bindery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="var(--accent)"/>
+        <g fill="var(--on-accent)">
+          <rect x="6.6" y="9" width="1.6" height="4" rx=".8"/><rect x="9" y="7.2" width="1.6" height="5.8" rx=".8"/>
+          <rect x="11.2" y="5" width="1.6" height="8" rx=".8"/><rect x="13.4" y="7.2" width="1.6" height="5.8" rx=".8"/>
+          <rect x="15.8" y="9" width="1.6" height="4" rx=".8"/>
+          <path d="M12 16.2c-1.9-1-4-1.3-6.4-.8v3c2.4-.5 4.5-.2 6.4.9 1.9-1.1 4-1.4 6.4-.9v-3c-2.4-.5-4.5-.2-6.4.8z"/>
+        </g>
+      </svg>
+      Bindery
+    </div>
+    <div class="top-book"></div>
+    <div class="top-actions">
+      <button id="btn-theme" class="icon-btn" title="Светлая / тёмная тема">☀</button>
+      <button id="btn-settings" class="icon-btn" title="Настройки">⚙</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="book">
+      <div id="empty" class="empty">
+        <div class="empty-art">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 44c-6-3.2-12.8-4-20-2.6V52c7.2-1.4 14-.6 20 2.6 6-3.2 12.8-4 20-2.6V41.4C44.8 40 38 40.8 32 44z" fill="currentColor" opacity=".9"/><g fill="currentColor" opacity=".55"><rect x="19" y="26" width="4" height="10" rx="2"/><rect x="25" y="20" width="4" height="16" rx="2"/><rect x="31" y="12" width="4" height="24" rx="2"/><rect x="37" y="20" width="4" height="16" rx="2"/><rect x="43" y="26" width="4" height="10" rx="2"/></g></svg>
+        </div>
+        <h1>Перетащите сюда файлы книги</h1>
+        <p>MP3, M4A/M4B, FLAC, WAV, OGG или целую папку. Главы возьмутся из файлов,<br />из .cue или из глав внутри m4b, теги и обложка тоже.</p>
+        <div class="empty-actions">
+          <button id="empty-files" class="primary">Выбрать файлы</button>
+          <button id="empty-folder">Выбрать папку</button>
+        </div>
+      </div>
+
+      <div id="editor" class="editor hidden">
+        <div class="meta-card">
+          <button id="btn-close-book" class="close-book" title="Закрыть книгу и начать новую">✕</button>
+          <div id="cover" class="cover" title="Обложка: перетащите картинку, вставьте из буфера (Ctrl+V) или нажмите">
+            <img id="cover-img" alt="" draggable="false" />
+            <div class="cover-ph">Нет обложки<br /><small>перетащите картинку<br />или вставьте Ctrl+V</small></div>
+            <div class="cover-actions">
+              <button id="cover-pick" title="Выбрать картинку">Выбрать…</button>
+              <button id="cover-clear" title="Без обложки">✕</button>
+            </div>
+          </div>
+          <div class="fields">
+            <label class="f wide"><span>Название</span><input id="m-title" spellcheck="false" /></label>
+            <label class="f"><span>Автор</span><input id="m-author" spellcheck="false" /></label>
+            <label class="f"><span>Чтец</span><input id="m-narrator" spellcheck="false" /></label>
+            <label class="f"><span>Серия</span><input id="m-series" spellcheck="false" /></label>
+            <div class="f-row">
+              <label class="f"><span>Книга №</span><input id="m-number" inputmode="numeric" spellcheck="false" /></label>
+              <label class="f"><span>Год</span><input id="m-year" inputmode="numeric" spellcheck="false" /></label>
+            </div>
+            <label class="f"><span>Жанр</span><input id="m-genre" list="genres" spellcheck="false" /></label>
+            <label class="f wide"><span>Описание</span><textarea id="m-comment" rows="2" spellcheck="false"></textarea></label>
+            <datalist id="genres">
+              <option value="Аудиокнига"></option><option value="Фантастика"></option><option value="Фэнтези"></option>
+              <option value="Детектив"></option><option value="Классика"></option><option value="Роман"></option>
+              <option value="Приключения"></option><option value="Триллер"></option><option value="Ужасы"></option>
+              <option value="Детская литература"></option><option value="Нон-фикшн"></option><option value="История"></option>
+              <option value="Биография"></option><option value="Психология"></option><option value="Бизнес"></option>
+              <option value="Наука"></option><option value="Юмор"></option><option value="Поэзия"></option>
+              <option value="Радиоспектакль"></option>
+            </datalist>
+          </div>
+        </div>
+
+        <div class="chapters-card">
+          <div class="ch-head">
+            <div class="ch-title"><b>Главы</b> <span id="ch-count" class="muted"></span></div>
+            <div class="ch-tools">
+              <button id="menu-add" class="pill small" title="Добавить файлы в эту книгу (или перетащите их сюда)">＋ Добавить ▾</button>
+              <button id="menu-names" class="pill small">Названия ▾</button>
+              <button id="menu-split" class="pill small">Разбивка ▾</button>
+            </div>
+          </div>
+          <div id="chapters" class="ch-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="card">
+        <div class="card-title">Качество</div>
+        <div id="presets" class="seg presets">
+          <button data-preset="compact" title="HE-AAC 32 кбит/с, моно: ≈14 МБ в час. Для речи звучит хорошо">Компактно</button>
+          <button data-preset="standard" title="AAC-LC 64 кбит/с: ≈28 МБ в час на канал">Стандарт</button>
+          <button data-preset="high" title="AAC-LC VBR 4: прозрачное качество, для музыки и спектаклей">Высокое</button>
+        </div>
+        <details id="q-advanced" class="q-adv">
+          <summary>Тонкая настройка</summary>
+        <div class="q-grid">
+          <label class="f"><span>Профиль</span>
+            <select id="q-profile">
+              <option value="lc">AAC-LC</option>
+              <option value="he">HE-AAC</option>
+              <option value="he2">HE-AAC v2</option>
+            </select>
+          </label>
+          <label class="f"><span>Режим</span>
+            <select id="q-mode"><option value="cbr">CBR, постоянный</option><option value="vbr">VBR, переменный</option></select>
+          </label>
+          <label class="f" id="q-bitrate-wrap"><span>Битрейт</span>
+            <select id="q-bitrate"></select>
+          </label>
+          <label class="f hidden" id="q-vbr-wrap"><span>Качество VBR</span>
+            <select id="q-vbr">
+              <option value="1">1 · самое низкое</option><option value="2">2</option><option value="3">3 · среднее</option>
+              <option value="4">4 · высокое</option><option value="5">5 · максимум</option>
+            </select>
+          </label>
+          <label class="f"><span>Каналы</span>
+            <select id="q-channels"><option value="0">Как в исходнике</option><option value="1">Моно</option><option value="2">Стерео</option></select>
+          </label>
+          <label class="f"><span>Частота</span>
+            <select id="q-rate">
+              <option value="0">Как в исходнике</option><option value="22050">22,05 кГц</option><option value="24000">24 кГц</option>
+              <option value="32000">32 кГц</option><option value="44100">44,1 кГц</option><option value="48000">48 кГц</option>
+            </select>
+          </label>
+        </div>
+        </details>
+        <div id="q-summary" class="q-summary muted"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Сохранение</div>
+        <div id="split-seg" class="seg">
+          <button data-split="none">Одним файлом</button>
+          <button data-split="hours">Частями</button>
+          <button data-split="chapters">По главам</button>
+        </div>
+        <div id="split-hours-row" class="split-hours hidden">
+          не длиннее <input id="split-hours" type="number" min="0.5" max="100" step="0.5" /> ч, режу по границам глав
+        </div>
+        <div class="out-row">
+          <div class="out-dir" id="out-dir" title=""></div>
+          <button id="out-pick" class="pill small">Изменить</button>
+        </div>
+        <label class="f name-field"><span>Имя файла</span>
+          <div class="name-wrap"><input id="out-name" spellcheck="false" /><span class="ext">.m4b</span></div>
+        </label>
+        <button id="btn-convert" class="convert" disabled>Конвертировать</button>
+      </div>
+
+      <div class="card queue-card">
+        <div class="card-title">
+          Очередь
+          <div class="q-actions">
+            <button id="q-pause-all" class="icon-btn small" title="Пауза всех">⏸</button>
+            <button id="q-resume-all" class="icon-btn small" title="Продолжить все">▶</button>
+            <button id="q-clear" class="icon-btn small" title="Убрать завершённые">🧹</button>
+          </div>
+        </div>
+        <div id="queue" class="queue"><div class="q-empty muted">Пока пусто</div></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer id="player" class="player disabled">
+    <div class="pl-buttons">
+      <button id="pl-prev" class="icon-btn" title="Предыдущая глава">⏮</button>
+      <button id="pl-play" class="pl-play" title="Играть / пауза (Пробел)">▶</button>
+      <button id="pl-next" class="icon-btn" title="Следующая глава">⏭</button>
+    </div>
+    <div class="pl-main">
+      <div class="pl-info"><span id="pl-chapter">Ничего не играет</span><span id="pl-time" class="muted">0:00 / 0:00</span></div>
+      <div class="pl-track"><div id="pl-marks" class="pl-marks"></div><input id="pl-seek" type="range" min="0" max="1000" value="0" step="1" /></div>
+    </div>
+    <div class="pl-vol"><span>🔈</span><input id="pl-volume" type="range" min="0" max="1" step="0.01" value="0.9" /></div>
+    <audio id="audio" preload="auto"></audio>
+  </footer>
+
+  <div id="drop" class="drop hidden"><div>Отпустите, чтобы добавить в книгу</div></div>
+
+  <div id="menu" class="menu hidden"></div>
+
+  <div id="toast" class="toast hidden"><span id="toast-text"></span></div>
+
+  <div id="settings" class="modal hidden">
+    <div class="modal-box">
+      <h2>Настройки</h2>
+      <p class="hint">Качество и разбивка запоминаются сами, как их ни выставить.</p>
+
+      <div class="field">
+        <span>Куда сохранять новые книги</span>
+        <div id="out-mode-seg" class="seg">
+          <button data-mode="source">Рядом с исходниками</button>
+          <button data-mode="folder">В выбранную папку</button>
+        </div>
+        <div class="path-row"><input id="cfg-out-dir" readonly placeholder="Папка не выбрана" /><button id="cfg-out-pick">Выбрать…</button></div>
+      </div>
+
+      <label class="field">
+        <span>Имя файла</span>
+        <input id="cfg-template" spellcheck="false" />
+        <small class="hint">{author}, {title}, {series}, {number}, {year}</small>
+      </label>
+
+      <div class="field">
+        <span>Тема</span>
+        <div id="theme-seg" class="seg">
+          <button data-theme="system">Как в системе</button>
+          <button data-theme="dark">Тёмная</button>
+          <button data-theme="light">Светлая</button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="cfg-cancel" class="ghost">Отмена</button>
+        <button id="cfg-save" class="primary">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="update.js"></script>
+</body>
+</html>

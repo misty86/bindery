@@ -1,0 +1,36 @@
+[package]
+name = "bindery"
+version = "0.1.0"
+description = "Audiobook converter: MP3 and other audio into M4B with chapters"
+license = "MIT"
+edition = "2021"
+
+[lib]
+name = "bindery_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+encoding_rs = "0.8.44"
+fdk-aac-sys = "0.5.0"
+lofty = "0.26.0"
+rayon = "1.12.0"
+rubato = "0.16"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+symphonia = { version = "0.5", features = ["all"] }
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2.9.0"
+tauri-plugin-updater = "2.14.1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+# Decoding/encoding is far too slow unoptimized; keep our own code debuggable.
+[profile.dev.package."*"]
+opt-level = 3
